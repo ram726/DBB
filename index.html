@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दुर्गा बीज भंडार - किसानों का विश्वसनीय साथी</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Variables */
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #4caf50;
+            --accent-color: #ff9800;
+            --light-color: #f5f5f5;
+            --dark-color: #333;
+            --text-color: #444;
+            --white: #fff;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        /* Language Toggle */
+        .language-toggle {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section with Slideshow */
+        .hero {
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e68900;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .product-info p {
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .available-badge {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-details {
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        .map-container {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 0;
+                text-align: center;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 0.8rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .language-toggle {
+                top: 80px;
+                right: 10px;
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                height: 60vh;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .product-card, .service-card {
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Language Toggle Button -->
+    <button class="language-toggle" id="languageToggle">English</button>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span class="hindi">दुर्गा बीज भंडार</span>
+                <span class="english" style="display: none;">Durga Beej Bhandar</span>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="hindi">होम</a><a href="#home" class="english" style="display: none;">Home</a></li>
+                    <li><a href="#about" class="hindi">हमारे बारे में</a><a href="#about" class="english" style="display: none;">About Us</a></li>
+                    <li><a href="#products" class="hindi">उपलब्ध उत्पाद</a><a href="#products" class="english" style="display: none;">Available Products</a></li>
+                    <li><a href="#services" class="hindi">सेवाएं</a><a href="#services" class="english" style="display: none;">Services</a></li>
+                    <li><a href="#contact" class="hindi">संपर्क</a><a href="#contact" class="english" style="display: none;">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section with Slideshow -->
+    <section class="hero" id="home">
+        <div class="hero-slideshow" id="heroSlideshow">
+            <!-- Slides will be added dynamically by JavaScript -->
+        </div>
+        <div class="container hero-content">
+            <h1 class="hindi">किसानों का विश्वसनीय साथी</h1>
+            <h1 class="english" style="display: none;">Farmer's Trusted Partner</h1>
+            <p class="hindi">दुर्गा बीज भंडार में आपको मिलेंगे उच्च गुणवत्ता वाले बीज, उर्वरक, कृषि उपकरण और विशेषज्ञ सलाह</p>
+            <p class="english" style="display: none;">At Durga Beej Bhandar, you'll find high quality seeds, fertilizers, agricultural equipment and expert advice</p>
+            <a href="#products" class="btn hindi">हमारे उत्पाद देखें</a>
+            <a href="#products" class="btn english" style="display: none;">View Our Products</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="hindi">हमारे बारे में</h2>
+                <h2 class="english" style="display: none;">About Us</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 class="hindi">30+ वर्षों से किसानों की सेवा</h3>
+                    <h3 class="english" style="display: none;">Serving Farmers for 30+ Years</h3>
+                    <p class="hindi">दुर्गा बीज भंडार पिछले 30+ वर्षों से किसान भाइयों को उच्च गुणवत्ता वाले कृषि उत्पाद उपलब्ध करा रही है। हमारा मुख्य उद्देश्य किसानों को आधुनिक और प्रभावी कृषि समाधान प्रदान करना है।</p>
+                    <p class="english" style="display: none;">Durga Beej Bhandar has been providing high quality agricultural products to farmers for the past 30+ years. Our main objective is to provide farmers with modern and effective agricultural solutions.</p>
+                    <p class="hindi">हमारे पास अनुभवी स्टाफ है जो आपको उचित फसल चयन, उर्वरक उपयोग और कीट नियंत्रण के बारे में मार्गदर्शन प्रदान करेगा।</p>
+                    <p class="english" style="display: none;">We have experienced staff who will guide you on proper crop selection, fertilizer use and pest control.</p>
+                    <a href="#contact" class="btn hindi">हमसे संपर्क करें</a>
+                    <a href="#contact" class="btn english" style="display: none;">Contact Us</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://source.unsplash.com/600x400/?agriculture,shop" alt="हमारी दुकान / Our Shop">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" style="background-color: #f9f9f9;">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="hindi">उपलब्ध उत्पाद</h2>
+                <h2 class="english" style="display: none;">Available Products</h2>
+            </div>
+            <div class="products-grid">
+                <!-- Beej -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://drive.google.com/thumbnail?id=1wO8Ek0ZzD_2OlBbGx-WCa1z_gmLQ4crE&sz=w1000" alt="बीज / Seeds">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="hindi">उन्नत किस्म के बीज</h3>
+                        <h3 class="english" style="display: none;">Improved Variety Seeds</h3>
+                        <p class="hindi">सब्जियों के उच्च गुणवत्ता वाले बीज - टमाटर, बैंगन, मिर्च, भिंडी, फूलगोभी, पत्तागोभी, और अन्य सब्जियों के बीज</p>
+                        <p class="english" style="display: none;">High quality vegetable seeds - Tomato, Brinjal, Chilli, Okra, Cauliflower, Cabbage, and other vegetable seeds</p>
+                        <div class="available-badge hindi">उपलब्ध</div>
+                        <div class="available-badge english" style="display: none;">Available</div>
+                    </div>
+                </div>
+                <!-- Urvarak -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://drive.google.com/thumbnail?id=1aQC3Ly8qkkpGIeHmeh1swSkdKuVtSNZA&sz=w1000" alt="उर्वरक / Fertilizers">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="hindi">उर्वरक</h3>
+                        <h3 class="english" style="display: none;">Fertilizers</h3>
+                        <p class="hindi">यूरिया, डीएपी, और कम्पोस्ट खाद जैसे उच्च गुणवत्ता वाले उर्वरक। मिट्टी की गुणवत्ता के अनुसार उर्वरक</p>
+                        <p class="english" style="display: none;">High quality fertilizers like Urea, DAP, and Compost manure. Fertilizers according to soil quality</p>
+                        <div class="available-badge hindi">उपलब्ध</div>
+                        <div class="available-badge english" style="display: none;">Available</div>
+                    </div>
+                </div>
+                <!-- Kitnasak -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://drive.google.com/thumbnail?id=13ztXQiLub1T4Zaj1iHsDOxj7qAAOj9bz&sz=w1000" alt="कीटनाशक / Pesticides">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="hindi">कीटनाशक और कीटनियंत्रक</h3>
+                        <h3 class="english" style="display: none;">Pesticides & Insecticides</h3>
+                        <p class="hindi">सिंजेंटा, बायर, यूपी जैसी ब्रांडेड कंपनियों के उच्च गुणवत्ता वाले कीटनाशक और कीटनियंत्रक उत्पाद</p>
+                        <p class="english" style="display: none;">High quality pesticides and insecticides from branded companies like Syngenta, Bayer, UP</p>
+                        <div class="available-badge hindi">उपलब्ध</div>
+                        <div class="available-badge english" style="display: none;">Available</div>
+                    </div>
+                </div>
+                <!-- Krishi Upkaran -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://drive.google.com/thumbnail?id=1qrGPSRLC5XkucSYVDglZa2Wd7GTZDO7Q&sz=w1000" alt="कृषि उपकरण / Agricultural Equipment">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="hindi">कृषि उपकरण</h3>
+                        <h3 class="english" style="display: none;">Agricultural Equipment</h3>
+                        <p class="hindi">स्प्रेयर मशीन, वाटर पम्प, ट्यूबवेल मोटर, पावर टिलर, और अन्य कृषि उपकरण। खेती के लिए आवश्यक सभी प्रकार के उपकरण</p>
+                        <p class="english" style="display: none;">Sprayer machines, water pumps, tubewell motors, power tillers, and other agricultural equipment. All types of equipment necessary for farming</p>
+                        <div class="available-badge hindi">उपलब्ध</div>
+                        <div class="available-badge english" style="display: none;">Available</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="hindi">हमारी सेवाएं</h2>
+                <h2 class="english" style="display: none;">Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3 class="hindi">सिंचाई सलाह</h3>
+                    <h3 class="english" style="display: none;">Irrigation Advice</h3>
+                    <p class="hindi">आपकी फसल और मिट्टी के प्रकार के अनुसार सिंचाई की उचित विधि और समय की सलाह।</p>
+                    <p class="english" style="display: none;">Advice on proper irrigation methods and timing according to your crop and soil type.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3 class="hindi">कीट प्रबंधन</h3>
+                    <h3 class="english" style="display: none;">Pest Management</h3>
+                    <p class="hindi">फसलों में लगने वाले कीटों और रोगों की पहचान और उनके प्रबंधन की विस्तृत जानकारी।</p>
+                    <p class="english" style="display: none;">Identification of pests and diseases in crops and detailed information on their management.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3 class="hindi">फसल सलाह</h3>
+                    <h3 class="english" style="display: none;">Crop Advice</h3>
+                    <p class="hindi">आपके क्षेत्र की मिट्टी और जलवायु के अनुसार उपयुक्त फसल चयन की सलाह।</p>
+                    <p class="english" style="display: none;">Advice on suitable crop selection according to the soil and climate of your area.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: #f9f9f9;">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="hindi">हमसे संपर्क करें</h2>
+                <h2 class="english" style="display: none;">Contact Us</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 class="hindi">हमारा पता</h3>
+                    <h3 class="english" style="display: none;">Our Address</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="hindi">पता</h4>
+                                <h4 class="english" style="display: none;">Address</h4>
+                                <p class="hindi">पिठोरिया चौक, पिठोरिया, कांके रांची, झारखंड, पिन कोड - 834006</p>
+                                <p class="english" style="display: none;">Pithoria Chowk, Pithoria, Kanke Ranchi, Jharkhand, Pin Code - 834006</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="hindi">फोन नंबर</h4>
+                                <h4 class="english" style="display: none;">Phone Number</h4>
+                                <p>9709197904, 9709567108</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="hindi">खुलने का समय</h4>
+                                <h4 class="english" style="display: none;">Opening Hours</h4>
+                                <p class="hindi">सोमवार - रविवार: सुबह 6:30 - शाम 7:00</p>
+                                <p class="english" style="display: none;">Monday - Sunday: 6:30 AM - 7:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3662.856990501279!2d85.2961819752506!3d23.518438378930753!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f4e86a21000001%3A0x342d09d49edbaad5!2sDURGA%20BEEJ%20BHANDAR!5e0!3m2!1sen!2sin!4v1711195916028!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3 class="hindi">दुर्गा बीज भंडार</h3>
+                    <h3 class="english" style="display: none;">Durga Beej Bhandar</h3>
+                    <p class="hindi">30+ वर्षों से किसानों का विश्वसनीय साथी। उच्च गुणवत्ता वाले कृषि उत्पाद और विशेषज्ञ सलाह।</p>
+                    <p class="english" style="display: none;">Farmer's trusted partner for 30+ years. High quality agricultural products and expert advice.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3 class="hindi">जल्दी लिंक</h3>
+                    <h3 class="english" style="display: none;">Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" class="hindi">होम</a><a href="#home" class="english" style="display: none;">Home</a></li>
+                        <li><a href="#about" class="hindi">हमारे बारे में</a><a href="#about" class="english" style="display: none;">About Us</a></li>
+                        <li><a href="#products" class="hindi">उपलब्ध उत्पाद</a><a href="#products" class="english" style="display: none;">Available Products</a></li>
+                        <li><a href="#services" class="hindi">सेवाएं</a><a href="#services" class="english" style="display: none;">Services</a></li>
+                        <li><a href="#contact" class="hindi">संपर्क</a><a href="#contact" class="english" style="display: none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="hindi">हमारे उत्पाद</h3>
+                    <h3 class="english" style="display: none;">Our Products</h3>
+                    <ul>
+                        <li><a href="#" class="hindi">बीज</a><a href="#" class="english" style="display: none;">Seeds</a></li>
+                        <li><a href="#" class="hindi">उर्वरक</a><a href="#" class="english" style="display: none;">Fertilizers</a></li>
+                        <li><a href="#" class="hindi">कीटनाशक</a><a href="#" class="english" style="display: none;">Pesticides</a></li>
+                        <li><a href="#" class="hindi">कृषि उपकरण</a><a href="#" class="english" style="display: none;">Agri Equipment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="hindi">संपर्क जानकारी</h3>
+                    <h3 class="english" style="display: none;">Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> <span class="hindi">पिठोरिया चौक, रांची, झारखंड</span><span class="english" style="display: none;">Pithoria Chowk, Ranchi, Jharkhand</span></li>
+                        <li><i class="fas fa-phone"></i> 9709197904, 9709567108</li>
+                        <li><i class="fas fa-clock"></i> <span class="hindi">सुबह 6:30 - शाम 7:00</span><span class="english" style="display: none;">6:30 AM - 7:00 PM</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p class="hindi">&copy; 2023 दुर्गा बीज भंडार. सभी अधिकार सुरक्षित।</p>
+                <p class="english" style="display: none;">&copy; 2023 Durga Beej Bhandar. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hero Section Slideshow
+        const heroImages = [
+            'https://drive.google.com/thumbnail?id=1BcizDNq4lJxAsUHQHdK7X2q29roIz7ES&sz=w1000',
+            'https://drive.google.com/thumbnail?id=1RHOWlrjNXxwpJaYbBCA6I0iDyNUqM6DJ&sz=w1000',
+            'https://drive.google.com/thumbnail?id=101adVeMPgA6JQyToyHrkkx7uHNLD-06-&sz=w1000',
+            'https://drive.google.com/thumbnail?id=1fiodTzvWBVjYj1NbU1DMUZPwX1cCyKtO&sz=w1000',
+            'https://drive.google.com/thumbnail?id=1tjIXup-U9OF8D8_rZU_t9cxd4wAYra43&sz=w1000',
+            'https://drive.google.com/thumbnail?id=1e6vhIB_I2SDDGaDk8__a2g1BnOLfrVEX&sz=w1000',
+            'https://drive.google.com/thumbnail?id=1oTzJAUu29bN2Vm5pPymW4pvI37scPgiX&sz=w1000',
+            'https://drive.google.com/thumbnail?id=1ESwlFEAFvBqp46HUQruC9dFkVdwwx28S&sz=w1000',
+            'https://drive.google.com/thumbnail?id=1Z3kvgZTiPb_qNNq7XmhI165WQ50bHeoy&sz=w1000',
+            'https://drive.google.com/thumbnail?id=1wRF_yt7rg2OfwWoWH_CtoR-Ye-vodQT_&sz=w1000',
+            'https://drive.google.com/thumbnail?id=1ae6fUMBz10bQl8Eanb9iDwjPYl5HnGCI&sz=w1000',
+            'https://drive.google.com/thumbnail?id=152hoRHPciwzD9HwbGrdv8nPGmfoiL-ma&sz=w1000'
+        ];
+
+        function initSlideshow() {
+            const slideshowContainer = document.getElementById('heroSlideshow');
+            
+            // Create slides
+            heroImages.forEach((imageUrl, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'slide';
+                slide.style.backgroundImage = `url('${imageUrl}')`;
+                if (index === 0) {
+                    slide.classList.add('active');
+                }
+                slideshowContainer.appendChild(slide);
+            });
+            
+            // Start slideshow
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.slide');
+            
+            function nextSlide() {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
+            
+            // Change slide every 3 seconds
+            setInterval(nextSlide, 3000);
+        }
+
+        // Language Toggle
+        const languageToggle = document.getElementById('languageToggle');
+        let isEnglish = false;
+        
+        languageToggle.addEventListener('click', function() {
+            isEnglish = !isEnglish;
+            
+            const hindiElements = document.querySelectorAll('.hindi');
+            const englishElements = document.querySelectorAll('.english');
+            
+            if (isEnglish) {
+                hindiElements.forEach(el => el.style.display = 'none');
+                englishElements.forEach(el => el.style.display = 'block');
+                languageToggle.textContent = 'हिंदी';
+            } else {
+                hindiElements.forEach(el => el.style.display = 'block');
+                englishElements.forEach(el => el.style.display = 'none');
+                languageToggle.textContent = 'English';
+            }
+        });
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu after clicking a link
+                    document.querySelector('nav ul').classList.remove('show');
+                }
+            });
+        });
+
+        // Initialize slideshow when page loads
+        document.addEventListener('DOMContentLoaded', initSlideshow);
+    </script>
+</body>
+</html>
